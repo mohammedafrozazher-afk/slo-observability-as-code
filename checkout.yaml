@@ -1,0 +1,19 @@
+# SLOs for the checkout service. Edit here, then run: python -m slo_gen
+service: checkout
+owner: payments-platform
+runbook_base: https://github.com/mohammedafrozazher-afk/slo-observability-as-code/blob/main/runbooks
+
+slos:
+  - name: availability
+    description: Share of checkout requests that do not fail with a 5xx
+    objective: 0.999          # 99.9% over 30 days -> about 43 minutes of error budget
+    window_days: 30
+    good: sum(rate(http_requests_total{service="checkout",code!~"5.."}[{{window}}]))
+    total: sum(rate(http_requests_total{service="checkout"}[{{window}}]))
+
+  - name: latency
+    description: Share of checkout requests served in under 300 ms
+    objective: 0.99
+    window_days: 30
+    good: sum(rate(http_request_duration_seconds_bucket{service="checkout",le="0.3"}[{{window}}]))
+    total: sum(rate(http_request_duration_seconds_count{service="checkout"}[{{window}}]))

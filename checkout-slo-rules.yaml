@@ -1,0 +1,178 @@
+# GENERATED from slos/checkout.yaml by slo_gen. Do not edit by hand.
+groups:
+- name: slo-checkout-availability-recording
+  interval: 30s
+  rules:
+  - record: slo:checkout_availability:error_ratio_5m
+    expr: 1 - ((sum(rate(http_requests_total{service="checkout",code!~"5.."}[5m]))) / (sum(rate(http_requests_total{service="checkout"}[5m]))))
+    labels:
+      service: checkout
+      slo: availability
+  - record: slo:checkout_availability:error_ratio_30m
+    expr: 1 - ((sum(rate(http_requests_total{service="checkout",code!~"5.."}[30m]))) / (sum(rate(http_requests_total{service="checkout"}[30m]))))
+    labels:
+      service: checkout
+      slo: availability
+  - record: slo:checkout_availability:error_ratio_1h
+    expr: 1 - ((sum(rate(http_requests_total{service="checkout",code!~"5.."}[1h]))) / (sum(rate(http_requests_total{service="checkout"}[1h]))))
+    labels:
+      service: checkout
+      slo: availability
+  - record: slo:checkout_availability:error_ratio_2h
+    expr: 1 - ((sum(rate(http_requests_total{service="checkout",code!~"5.."}[2h]))) / (sum(rate(http_requests_total{service="checkout"}[2h]))))
+    labels:
+      service: checkout
+      slo: availability
+  - record: slo:checkout_availability:error_ratio_6h
+    expr: 1 - ((sum(rate(http_requests_total{service="checkout",code!~"5.."}[6h]))) / (sum(rate(http_requests_total{service="checkout"}[6h]))))
+    labels:
+      service: checkout
+      slo: availability
+  - record: slo:checkout_availability:error_ratio_1d
+    expr: 1 - ((sum(rate(http_requests_total{service="checkout",code!~"5.."}[1d]))) / (sum(rate(http_requests_total{service="checkout"}[1d]))))
+    labels:
+      service: checkout
+      slo: availability
+  - record: slo:checkout_availability:error_ratio_3d
+    expr: 1 - ((sum(rate(http_requests_total{service="checkout",code!~"5.."}[3d]))) / (sum(rate(http_requests_total{service="checkout"}[3d]))))
+    labels:
+      service: checkout
+      slo: availability
+- name: slo-checkout-availability-alerts
+  rules:
+  - alert: CheckoutAvailabilityBudgetBurn1h
+    expr: slo:checkout_availability:error_ratio_1h > 0.0144 and slo:checkout_availability:error_ratio_5m > 0.0144
+    for: 2m
+    labels:
+      service: checkout
+      slo: availability
+      severity: page
+      burn_rate: '14.4'
+    annotations:
+      summary: checkout availability SLO is burning error budget 14.4x too fast
+      description: Error ratio over 1h and 5m is above 1.44% (objective 99.90%). At this rate about 2% of the 30-day budget is gone by the time this fires.
+      runbook_url: https://github.com/mohammedafrozazher-afk/slo-observability-as-code/blob/main/runbooks/checkout-availability.md
+  - alert: CheckoutAvailabilityBudgetBurn6h
+    expr: slo:checkout_availability:error_ratio_6h > 0.006 and slo:checkout_availability:error_ratio_30m > 0.006
+    for: 2m
+    labels:
+      service: checkout
+      slo: availability
+      severity: page
+      burn_rate: '6.0'
+    annotations:
+      summary: checkout availability SLO is burning error budget 6.0x too fast
+      description: Error ratio over 6h and 30m is above 0.60% (objective 99.90%). At this rate about 5% of the 30-day budget is gone by the time this fires.
+      runbook_url: https://github.com/mohammedafrozazher-afk/slo-observability-as-code/blob/main/runbooks/checkout-availability.md
+  - alert: CheckoutAvailabilityBudgetBurn1d
+    expr: slo:checkout_availability:error_ratio_1d > 0.003 and slo:checkout_availability:error_ratio_2h > 0.003
+    for: 15m
+    labels:
+      service: checkout
+      slo: availability
+      severity: ticket
+      burn_rate: '3.0'
+    annotations:
+      summary: checkout availability SLO is burning error budget 3.0x too fast
+      description: Error ratio over 1d and 2h is above 0.30% (objective 99.90%). At this rate about 10% of the 30-day budget is gone by the time this fires.
+      runbook_url: https://github.com/mohammedafrozazher-afk/slo-observability-as-code/blob/main/runbooks/checkout-availability.md
+  - alert: CheckoutAvailabilityBudgetBurn3d
+    expr: slo:checkout_availability:error_ratio_3d > 0.001 and slo:checkout_availability:error_ratio_6h > 0.001
+    for: 15m
+    labels:
+      service: checkout
+      slo: availability
+      severity: ticket
+      burn_rate: '1.0'
+    annotations:
+      summary: checkout availability SLO is burning error budget 1.0x too fast
+      description: Error ratio over 3d and 6h is above 0.10% (objective 99.90%). At this rate about 10% of the 30-day budget is gone by the time this fires.
+      runbook_url: https://github.com/mohammedafrozazher-afk/slo-observability-as-code/blob/main/runbooks/checkout-availability.md
+- name: slo-checkout-latency-recording
+  interval: 30s
+  rules:
+  - record: slo:checkout_latency:error_ratio_5m
+    expr: 1 - ((sum(rate(http_request_duration_seconds_bucket{service="checkout",le="0.3"}[5m]))) / (sum(rate(http_request_duration_seconds_count{service="checkout"}[5m]))))
+    labels:
+      service: checkout
+      slo: latency
+  - record: slo:checkout_latency:error_ratio_30m
+    expr: 1 - ((sum(rate(http_request_duration_seconds_bucket{service="checkout",le="0.3"}[30m]))) / (sum(rate(http_request_duration_seconds_count{service="checkout"}[30m]))))
+    labels:
+      service: checkout
+      slo: latency
+  - record: slo:checkout_latency:error_ratio_1h
+    expr: 1 - ((sum(rate(http_request_duration_seconds_bucket{service="checkout",le="0.3"}[1h]))) / (sum(rate(http_request_duration_seconds_count{service="checkout"}[1h]))))
+    labels:
+      service: checkout
+      slo: latency
+  - record: slo:checkout_latency:error_ratio_2h
+    expr: 1 - ((sum(rate(http_request_duration_seconds_bucket{service="checkout",le="0.3"}[2h]))) / (sum(rate(http_request_duration_seconds_count{service="checkout"}[2h]))))
+    labels:
+      service: checkout
+      slo: latency
+  - record: slo:checkout_latency:error_ratio_6h
+    expr: 1 - ((sum(rate(http_request_duration_seconds_bucket{service="checkout",le="0.3"}[6h]))) / (sum(rate(http_request_duration_seconds_count{service="checkout"}[6h]))))
+    labels:
+      service: checkout
+      slo: latency
+  - record: slo:checkout_latency:error_ratio_1d
+    expr: 1 - ((sum(rate(http_request_duration_seconds_bucket{service="checkout",le="0.3"}[1d]))) / (sum(rate(http_request_duration_seconds_count{service="checkout"}[1d]))))
+    labels:
+      service: checkout
+      slo: latency
+  - record: slo:checkout_latency:error_ratio_3d
+    expr: 1 - ((sum(rate(http_request_duration_seconds_bucket{service="checkout",le="0.3"}[3d]))) / (sum(rate(http_request_duration_seconds_count{service="checkout"}[3d]))))
+    labels:
+      service: checkout
+      slo: latency
+- name: slo-checkout-latency-alerts
+  rules:
+  - alert: CheckoutLatencyBudgetBurn1h
+    expr: slo:checkout_latency:error_ratio_1h > 0.144 and slo:checkout_latency:error_ratio_5m > 0.144
+    for: 2m
+    labels:
+      service: checkout
+      slo: latency
+      severity: page
+      burn_rate: '14.4'
+    annotations:
+      summary: checkout latency SLO is burning error budget 14.4x too fast
+      description: Error ratio over 1h and 5m is above 14.40% (objective 99.00%). At this rate about 2% of the 30-day budget is gone by the time this fires.
+      runbook_url: https://github.com/mohammedafrozazher-afk/slo-observability-as-code/blob/main/runbooks/checkout-latency.md
+  - alert: CheckoutLatencyBudgetBurn6h
+    expr: slo:checkout_latency:error_ratio_6h > 0.06 and slo:checkout_latency:error_ratio_30m > 0.06
+    for: 2m
+    labels:
+      service: checkout
+      slo: latency
+      severity: page
+      burn_rate: '6.0'
+    annotations:
+      summary: checkout latency SLO is burning error budget 6.0x too fast
+      description: Error ratio over 6h and 30m is above 6.00% (objective 99.00%). At this rate about 5% of the 30-day budget is gone by the time this fires.
+      runbook_url: https://github.com/mohammedafrozazher-afk/slo-observability-as-code/blob/main/runbooks/checkout-latency.md
+  - alert: CheckoutLatencyBudgetBurn1d
+    expr: slo:checkout_latency:error_ratio_1d > 0.03 and slo:checkout_latency:error_ratio_2h > 0.03
+    for: 15m
+    labels:
+      service: checkout
+      slo: latency
+      severity: ticket
+      burn_rate: '3.0'
+    annotations:
+      summary: checkout latency SLO is burning error budget 3.0x too fast
+      description: Error ratio over 1d and 2h is above 3.00% (objective 99.00%). At this rate about 10% of the 30-day budget is gone by the time this fires.
+      runbook_url: https://github.com/mohammedafrozazher-afk/slo-observability-as-code/blob/main/runbooks/checkout-latency.md
+  - alert: CheckoutLatencyBudgetBurn3d
+    expr: slo:checkout_latency:error_ratio_3d > 0.01 and slo:checkout_latency:error_ratio_6h > 0.01
+    for: 15m
+    labels:
+      service: checkout
+      slo: latency
+      severity: ticket
+      burn_rate: '1.0'
+    annotations:
+      summary: checkout latency SLO is burning error budget 1.0x too fast
+      description: Error ratio over 3d and 6h is above 1.00% (objective 99.00%). At this rate about 10% of the 30-day budget is gone by the time this fires.
+      runbook_url: https://github.com/mohammedafrozazher-afk/slo-observability-as-code/blob/main/runbooks/checkout-latency.md
